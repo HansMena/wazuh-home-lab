@@ -10,7 +10,7 @@ Using VMware Workstation Pro as my hypervisor, I created 3 separate virtual mach
 # What I did/ built 
 - Collected Windows security events classified as event ID 4625 and Linux SSH failures classified as Failed password, after simulating a brute force attempts through incorrect passwords on my windows endpoint, and incorrect password inputs to my Linux endpoint via SHH from my host machine.
 - Created a custom alert in Wazuh that fires on 3+ failed logins in 5 minutes from any agent.
-- Connected the Wazuh AI assinstant with privacy mode enabled to read through all logs
+- Connected the Wazuh AI assistant with privacy mode enabled to read through findings 
 
 # Troubleshooting 
 
