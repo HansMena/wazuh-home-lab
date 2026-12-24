@@ -28,6 +28,48 @@ Using VMware Workstation Pro as my hypervisor, I created 3 separate virtual mach
 - I connected the Wazuh AI Assistant to a free-tier model with privacy mode enabled. It can answer questions about agents and findings, but I ran into malformed tool-call errors and rate limits, and it missed my Ubuntu findings. It works from findings and agent status, not raw logs, and its reliability depends on the model.
 
 
+# Screenshots 
+![Wazuh server VM](<VM specs- server .png>)
+*Wazuh server: 8 GB RAM, 4 cores, 50 GB disk.*
+
+![Ubuntu agent VM](<VM specs- Linuxendpoint.png>)
+*Ubuntu agent: 4 GB RAM, 2 cores, 25 GB disk.*
+
+![Windows agent VM](<VM specs- Windosendpoint.png>)
+*Windows 10 Pro agent: 4 GB RAM, 2 cores, 60 GB disk.*
+
+![Both agents active](<active agents.png>)
+*Both agents enrolled and reporting as active on Wazuh 5.0.*
+
+![Failed Windows logons](<Windows failed logins .png>)
+*Failed Windows logons (event ID 4625) collected from the Windows agent.*
+
+![Event fields](<Event fields .png>)
+*An expanded event showing the Wazuh 5.0 field names I used for filters and alerts.*
+
+![Failed SSH logins](<Linux failed passwords .png>)
+*Failed SSH logins ("Failed password") collected from the Ubuntu agent.*
+
+![Findings](<findings .png>)
+*Findings generated for both Windows and Ubuntu failed logins.*
+
+![Monitor configuration](<alert config.png>)
+*Custom monitor that runs every minute against the Wazuh events index.*
+
+![Active alert](<alerts in action .png>)
+*Alert firing after 3 or more failed logins within 5 minutes.*
+
+![AI privacy settings](<AI agent settings .png>)
+*AI Assistant privacy mode enabled by default, with the per-chat override turned off.*
+
+![AI answer](<AI in action .png>)
+*The assistant answering a specific question about failed SSH logins on the Ubuntu agent, with 27 findings tagged MITRE T1110 (Brute Force).*
+
+![Rate limit errors](<Failed AI prompts .png>)
+*Free-tier rate-limit errors after repeating a broad question.*
+
+
+
 
 # Next steps 
 - Alert per source IP instead of across all agents, to reduce false alarms
